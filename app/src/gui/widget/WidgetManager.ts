@@ -11,6 +11,7 @@ import { Widget } from "./Widget"
 import { DensityWidget } from "./timeline/DensityWidget"
 import { FacingLayoutWidget } from "./timeline/FacingWidget"
 import { NoteLayoutWidget } from "./timeline/NoteLayoutWidget"
+import { Options } from "../../util/Options"
 
 export class WidgetManager extends Container {
   app: App
@@ -44,5 +45,18 @@ export class WidgetManager extends Container {
 
   endPlay() {
     this.children.forEach(child => child.endPlay())
+  }
+
+  clearChildren() {
+    // this.removeChildren(0)
+    // this.chartManager.gameStats = undefined
+    // TODO: need to fix this so that they get set to true and '' when you open a second time
+    Options.chart.noteLayout.enabled = false
+    // TODO: neither of these work since the playback options don't come back
+    document.getElementById("playback-options")!.style["display"] = "none"
+    // document.getElementById("playback-options")?.remove()
+    this.children.forEach(child => {
+      child.visible = false
+    })
   }
 }

@@ -250,6 +250,30 @@ export const KEYBIND_DATA: { [key: string]: Keybind } = {
       }
     },
   },
+  closeSong: {
+    label: "Close song...",
+    bindLabel: "Close song",
+    combos: [{ key: "Z", mods: [DEF_MOD] }],
+    disabled: app => !app.chartManager.loadedSM || !Flags.openWindows,
+    callback: app => {
+      if (window.nw) {
+        // TODO: figure out what this means?
+        // const fileSelector = document.createElement("input")
+        // fileSelector.type = "file"
+        // fileSelector.accept = ".sm,.ssc"
+        // fileSelector.onchange = () =>
+        //   app.chartManager.loadSM(fileSelector.value)
+        // fileSelector.click()
+      } else {
+        app.chartManager.widgetManager.clearChildren() //TODO: not done implementing
+        app.chartManager.loadSM(undefined)
+        // this.chartView?.destroy({ children: true })
+        // app.chartManager.chartView?.removeChildren() // doesn't do anything.
+        // app.chartManager.widgetManager.endPlay() // doesn't do anything
+        app.windowManager.openWindow(new InitialWindow(app, true))
+      }
+    },
+  },
   songProperties: {
     label: "Song properties...",
     bindLabel: "Open song properties",

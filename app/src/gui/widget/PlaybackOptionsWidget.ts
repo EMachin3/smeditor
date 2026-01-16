@@ -626,6 +626,7 @@ export class PlaybackOptionsWidget extends Widget {
   }
 
   update() {
+    // document.getElementById('playback-options')!!.style['display'] = ''
     if (
       !this.enteredMain &&
       this.manager.chartManager.loadedChart !== undefined &&
