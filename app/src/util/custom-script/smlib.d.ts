@@ -3245,135 +3245,6 @@ declare module "app/src/gui/window/ChartListWindow" {
     private getCharts
   }
 }
-declare module "app/src/util/custom-script/CustomScriptEditor" {
-  export type CustomEditor = ReturnType<typeof createEditor>
-  export function createEditor(
-    parent: HTMLElement,
-    value: string,
-    theme: "light" | "dark"
-  ): {
-    transpile: () => Promise<string>
-    getTS: () => string
-    setJS: (code: string) => void
-    swapTheme(theme: "light" | "dark"): void
-    destroy: () => void
-  }
-}
-declare module "app/src/util/custom-script/CustomScriptTypes" {
-  import { KeyCombo } from "app/src/data/KeybindData"
-  export interface CustomScript {
-    name: string
-    description: string
-    jsCode: string
-    tsCode: string
-    arguments: CustomScriptArgument[]
-    keybinds: KeyCombo[]
-  }
-  export interface CustomScriptWorkerArgs {
-    smPayload: string
-    codePayload: string
-    chartId: string
-    selectionNoteIndices: number[]
-    args: any[]
-  }
-  type CustomScriptArgument =
-    | CustomScriptCheckboxArgument
-    | CustomScriptColorArgument
-    | CustomScriptNumberArgument
-    | CustomScriptTextArgument
-    | CustomScriptDropdownArgument
-    | CustomScriptSliderArgument
-  interface CustomScriptBaseArgument {
-    name: string
-    description: string
-    default?: any
-  }
-  interface CustomScriptCheckboxArgument extends CustomScriptBaseArgument {
-    type: "checkbox"
-    default?: boolean
-  }
-  interface CustomScriptColorArgument extends CustomScriptBaseArgument {
-    type: "color"
-    default?: string
-  }
-  interface CustomScriptNumberArgument extends CustomScriptBaseArgument {
-    type: "number"
-    default?: number
-    min?: number
-    max?: number
-    step?: number
-    precision?: number
-    minPrecision?: number
-  }
-  interface CustomScriptTextArgument extends CustomScriptBaseArgument {
-    type: "text"
-    default?: string
-  }
-  interface CustomScriptDropdownArgument extends CustomScriptBaseArgument {
-    type: "dropdown"
-    items: (string | number)[]
-    default?: string | number
-  }
-  interface CustomScriptSliderArgument extends CustomScriptBaseArgument {
-    type: "slider"
-    default?: number
-    min?: number
-    max?: number
-    hardMax?: number
-    hardMin?: number
-  }
-  interface CustomScriptPayload {
-    type: "payload"
-    payload: string
-  }
-  interface CustomScriptLog {
-    type: "error" | "log" | "warn" | "info"
-    args: string[]
-  }
-  export type CustomScriptResult = CustomScriptPayload | CustomScriptLog
-}
-declare module "app/src/data/SMData" {
-  export const DEFAULT_SM =
-    "#TITLE:New Song;\n#SUBTITLE:;\n#ARTIST:;\n#TITLETRANSLIT:;\n#SUBTITLETRANSLIT:;\n#ARTISTTRANSLIT:;\n#GENRE:;\n#CREDIT:;\n#BANNER:;\n#BACKGROUND:;\n#LYRICSPATH:;\n#CDTITLE:;\n#MUSIC:;\n#OFFSET:0;\n#SAMPLESTART:0.000000;\n#SAMPLELENGTH:10.000000;\n#SELECTABLE:YES;\n#BPMS:0.000=120.000;\n#STOPS:;\n#WARPS:;\n#DELAYS:;\n#SPEEDS:0.000=1.000=0.000=0;\n#SCROLLS:0.000=1.000;\n#TICKCOUNTS:;\n#TIMESIGNATURES:0.000000=4=4;\n#LABELS:;\n#COMBOS:;\n#BGCHANGES:;\n#FGCHANGES:;\n#KEYSOUNDS:;\n#ATTACKS:;\n"
-}
-declare module "app/src/util/custom-script/CustomScriptUtils" {
-  import { Simfile } from "app/src/chart/sm/Simfile"
-  export function createSMPayload(sm: Simfile): any
-  export function createSMFromPayload(payload: any): Promise<Simfile>
-  export function applyPayloadToSM(sm: Simfile, payload: any): Simfile
-}
-declare module "app/src/util/custom-script/CustomScriptRunner" {
-  import { App } from "app/src/App"
-  import { CustomScript } from "app/src/util/custom-script/CustomScriptTypes"
-  export class CustomScriptRunner {
-    static run(app: App, script: CustomScript, args: any): Promise<unknown>
-  }
-}
-declare module "app/src/util/custom-script/CustomScripts" {
-  import { CustomScript } from "app/src/util/custom-script/CustomScriptTypes"
-  export class CustomScripts {
-    static _scripts: CustomScript[]
-    static get scripts(): CustomScript[]
-    static loadCustomScripts(): void
-    static saveCustomScripts(): void
-  }
-}
-declare module "app/src/gui/window/CustomScriptEditorWindow" {
-  import { App } from "app/src/App"
-  import { Window } from "app/src/gui/window/Window"
-  export class CustomScriptEditorWindow extends Window {
-    app: App
-    private scriptList?
-    private scriptData?
-    private currentScript?
-    private currentEditor?
-    constructor(app: App)
-    onClose(): void
-    initView(): void
-    private loadScripts
-    private loadScriptDetails
-  }
-}
 declare module "app/src/util/BezierEasing" {
   import bezier from "bezier-easing"
   export type BezierKeyFrames = {
@@ -3508,6 +3379,10 @@ declare module "app/src/util/RecentFileHandler" {
     private static limitEntries
     private static saveEntries
   }
+}
+declare module "app/src/data/SMData" {
+  export const DEFAULT_SM =
+    "#TITLE:New Song;\n#SUBTITLE:;\n#ARTIST:;\n#TITLETRANSLIT:;\n#SUBTITLETRANSLIT:;\n#ARTISTTRANSLIT:;\n#GENRE:;\n#CREDIT:;\n#BANNER:;\n#BACKGROUND:;\n#LYRICSPATH:;\n#CDTITLE:;\n#MUSIC:;\n#OFFSET:0;\n#SAMPLESTART:0.000000;\n#SAMPLELENGTH:10.000000;\n#SELECTABLE:YES;\n#BPMS:0.000=120.000;\n#STOPS:;\n#WARPS:;\n#DELAYS:;\n#SPEEDS:0.000=1.000=0.000=0;\n#SCROLLS:0.000=1.000;\n#TICKCOUNTS:;\n#TIMESIGNATURES:0.000000=4=4;\n#LABELS:;\n#COMBOS:;\n#BGCHANGES:;\n#FGCHANGES:;\n#KEYSOUNDS:;\n#ATTACKS:;\n"
 }
 declare module "app/src/data/SMPropertiesData" {
   import { App } from "app/src/App"
@@ -4395,6 +4270,7 @@ declare module "app/src/gui/widget/WidgetManager" {
     update(): void
     startPlay(): void
     endPlay(): void
+    clearChildren(): void
   }
 }
 declare module "app/src/gui/widget/Widget" {
@@ -8588,7 +8464,7 @@ declare module "app/src/App" {
     }
   }
   export class App {
-    readonly VERSION = "1.4.1"
+    readonly VERSION = "1.4.2"
     readonly options: typeof Options
     readonly events: typeof EventHandler
     readonly themes: typeof Themes
@@ -8612,6 +8488,131 @@ declare module "app/src/App" {
     getCanvasHeight(): number
     checkAppVersion(): void
     checkCoreVersion(): void
+  }
+}
+declare module "app/src/util/custom-script/CustomScriptEditor" {
+  export type CustomEditor = ReturnType<typeof createEditor>
+  export function createEditor(
+    parent: HTMLElement,
+    value: string,
+    theme: "light" | "dark"
+  ): {
+    transpile: () => Promise<string>
+    getTS: () => string
+    setJS: (code: string) => void
+    swapTheme(theme: "light" | "dark"): void
+    destroy: () => void
+  }
+}
+declare module "app/src/util/custom-script/CustomScriptTypes" {
+  import { KeyCombo } from "app/src/data/KeybindData"
+  export interface CustomScript {
+    name: string
+    description: string
+    jsCode: string
+    tsCode: string
+    arguments: CustomScriptArgument[]
+    keybinds: KeyCombo[]
+  }
+  export interface CustomScriptWorkerArgs {
+    smPayload: string
+    codePayload: string
+    chartId: string
+    selectionNoteIndices: number[]
+    args: any[]
+  }
+  type CustomScriptArgument =
+    | CustomScriptCheckboxArgument
+    | CustomScriptColorArgument
+    | CustomScriptNumberArgument
+    | CustomScriptTextArgument
+    | CustomScriptDropdownArgument
+    | CustomScriptSliderArgument
+  interface CustomScriptBaseArgument {
+    name: string
+    description: string
+    default?: any
+  }
+  interface CustomScriptCheckboxArgument extends CustomScriptBaseArgument {
+    type: "checkbox"
+    default?: boolean
+  }
+  interface CustomScriptColorArgument extends CustomScriptBaseArgument {
+    type: "color"
+    default?: string
+  }
+  interface CustomScriptNumberArgument extends CustomScriptBaseArgument {
+    type: "number"
+    default?: number
+    min?: number
+    max?: number
+    step?: number
+    precision?: number
+    minPrecision?: number
+  }
+  interface CustomScriptTextArgument extends CustomScriptBaseArgument {
+    type: "text"
+    default?: string
+  }
+  interface CustomScriptDropdownArgument extends CustomScriptBaseArgument {
+    type: "dropdown"
+    items: (string | number)[]
+    default?: string | number
+  }
+  interface CustomScriptSliderArgument extends CustomScriptBaseArgument {
+    type: "slider"
+    default?: number
+    min?: number
+    max?: number
+    hardMax?: number
+    hardMin?: number
+  }
+  interface CustomScriptPayload {
+    type: "payload"
+    payload: string
+  }
+  interface CustomScriptLog {
+    type: "error" | "log" | "warn" | "info"
+    args: string[]
+  }
+  export type CustomScriptResult = CustomScriptPayload | CustomScriptLog
+}
+declare module "app/src/util/custom-script/CustomScriptUtils" {
+  import { Simfile } from "app/src/chart/sm/Simfile"
+  export function createSMPayload(sm: Simfile): any
+  export function createSMFromPayload(payload: any): Promise<Simfile>
+  export function applyPayloadToSM(sm: Simfile, payload: any): Simfile
+}
+declare module "app/src/util/custom-script/CustomScriptRunner" {
+  import { App } from "app/src/App"
+  import { CustomScript } from "app/src/util/custom-script/CustomScriptTypes"
+  export class CustomScriptRunner {
+    static run(app: App, script: CustomScript, args: any): Promise<unknown>
+  }
+}
+declare module "app/src/util/custom-script/CustomScripts" {
+  import { CustomScript } from "app/src/util/custom-script/CustomScriptTypes"
+  export class CustomScripts {
+    static _scripts: CustomScript[]
+    static get scripts(): CustomScript[]
+    static loadCustomScripts(): void
+    static saveCustomScripts(): void
+  }
+}
+declare module "app/src/gui/window/CustomScriptEditorWindow" {
+  import { App } from "app/src/App"
+  import { Window } from "app/src/gui/window/Window"
+  export class CustomScriptEditorWindow extends Window {
+    app: App
+    private scriptList?
+    private scriptData?
+    private currentScript?
+    private currentEditor?
+    constructor(app: App)
+    onClose(): void
+    initView(): void
+    private loadScripts
+    private loadScriptDetails
   }
 }
 declare module "app/src/util/custom-script/CustomScriptWorker" {}
