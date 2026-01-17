@@ -775,6 +775,9 @@ export class ChartManager {
       return
     }
 
+    Options.chart.noteLayout.enabled = true
+    document.getElementById("playback-options")!.style["display"] = ""
+
     this.chartAudio.stop()
     this.chartAudio.seek(0)
     this.lastSong = null
